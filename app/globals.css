@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — photography-first commerce system (see docs/DESIGN.md).
+ * Chrome is black, white and one soft gray; colour comes from product photos
+ * and the Fore Sport logo only.
+ *
+ * ink       #111111  text, primary pill, active chip, swatch ring
+ * canvas    #ffffff  page background, on-image pill
+ * stone     #f5f5f5  "soft cloud": product photo stage, secondary pill, search pill, utility bar
+ * charcoal  #39393b  softer body text
+ * ash       #4b4b4d  secondary border on dark surfaces
+ * muted     #707072  subtitles, footer links, metadata
+ * ash-gray  #9e9ea0  lowest-emphasis text
+ * hairline  #cacacb  1px dividers (filters, footer, disclosure rows)
+ * line      #e5e5e5  soft inset line under sticky bars
+ * sale      #d30005  semantic red — reserved, never decorative
+ * success   #007d48  confirmations
+ */
+@theme inline {
+  --color-ink: #111111;
+  --color-canvas: #ffffff;
+  --color-stone: #f5f5f5;
+  --color-charcoal: #39393b;
+  --color-ash: #4b4b4d;
+  --color-muted: #707072;
+  --color-ash-gray: #9e9ea0;
+  --color-hairline: #cacacb;
+  --color-line: #e5e5e5;
+  --color-sale: #d30005;
+  --color-success: #007d48;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-anton);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Campaign display tier: tall uppercase lockups, line-height 0.9. Only for hero / campaign moments. */
+.display-campaign {
+  font-family: var(--font-anton), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+  padding-top: 0.08em; /* room for Turkish İ dots */
+  letter-spacing: -0.005em;
+}
+
+/* Pressed feedback on pills: quick shrink, no hover colour games */
+.press {
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.press:active {
+  transform: scale(0.96);
+  opacity: 0.7;
+}
+
+/* Horizontal rails */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Blog article body (HTML from the rich text editor) ---------- */
+.rich-content {
+  color: color-mix(in srgb, var(--color-ink) 82%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.rich-content > * + * { margin-top: 1.25rem; }
+.rich-content h2,
+.rich-content h3,
+.rich-content h4 {
+  color: var(--color-ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  scroll-margin-top: 6rem; /* below the fixed header when jumping from the TOC */
+}
+.rich-content h2 { font-size: 1.625rem; margin-top: 3rem; }
+.rich-content h3 { font-size: 1.25rem; margin-top: 2.25rem; }
+.rich-content h4 { font-size: 1.0625rem; margin-top: 1.75rem; }
+.rich-content > :first-child { margin-top: 0; }
+.rich-content strong { color: var(--color-ink); font-weight: 600; }
+.rich-content a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; }
+.rich-content ul { border-top: 1px solid var(--color-line); }
+.rich-content ul > li { border-bottom: 1px solid var(--color-line); padding: 0.75rem 0; }
+.rich-content ol { list-style: decimal; padding-left: 1.5rem; }
+.rich-content ol > li { padding: 0.25rem 0; }
+.rich-content li > p { margin: 0; }
+.rich-content blockquote {
+  border-left: 2px solid var(--color-ink);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  padding-left: 1.5rem;
+}
+.rich-content code { background: var(--color-stone); padding: 0.1em 0.35em; font-size: 0.9em; }
+.rich-content hr { border: 0; border-top: 1px solid var(--color-line); margin: 3rem 0; }
+.rich-content img { width: 100%; height: auto; margin: 2rem 0; }
+.rich-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.rich-content th,
+.rich-content td { border-bottom: 1px solid var(--color-line); padding: 0.75rem 0.5rem; text-align: left; vertical-align: top; }
+.rich-content th { color: var(--color-ink); font-weight: 600; border-bottom-color: var(--color-ink); }
+.rich-content .table-scroll { overflow-x: auto; }
