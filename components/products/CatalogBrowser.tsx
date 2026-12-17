@@ -32,7 +32,7 @@ const readUrlQuery = () => new URLSearchParams(window.location.search).get("q") 
 
 const normalize = (s: string) =>
   s
-    .toLocaleLowerCase("tr")
+    .toLocaleLowerCase("en")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i");

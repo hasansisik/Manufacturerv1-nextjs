@@ -24,11 +24,10 @@ This file describes what ${company.fullName} actually does. If something is not 
 
 - **Name:** ${company.fullName} (${company.legalName})
 - **Founded:** ${company.founded}, Istanbul
-- **Second brand:** ${company.sisterBrand}
 - **Website:** ${absoluteUrl("")}
 - **Head office:** ${contact.address}, ${contact.city}
 - **Production facilities:** ${facilities.join(", ")} (Türkiye)
-- **Phone / WhatsApp:** ${contact.phone} · **Email:** ${contact.email}
+- **Phone / WhatsApp:** ${contact.phone}${contact.email ? ` · **Email:** ${contact.email}` : ""}
 - **Sales languages:** ${teamLanguages.join(", ")}
 - **Website languages:** ${locales.map((l) => `${localeNames[l]} (/${l})`).join(", ")}
 ${social.length ? `- **Social:** ${social.map((s) => `${s.name}: ${s.href}`).join(" · ")}\n` : ""}- **Key figures:** ${statLine.join(" · ")}

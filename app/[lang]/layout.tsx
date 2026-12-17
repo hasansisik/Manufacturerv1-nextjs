@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "../globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -19,12 +19,7 @@ const inter = Inter({
   subsets: ["latin", "latin-ext"],
 });
 
-/** Tall condensed display face for campaign headlines only. */
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-});
+
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -70,7 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
 
   return (
-    <html lang={localeTags[locale]} data-scroll-behavior="smooth" className={`${inter.variable} ${anton.variable} h-full antialiased`}>
+    <html lang={localeTags[locale]} data-scroll-behavior="smooth" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <SiteSchema />
         <StoreProvider>

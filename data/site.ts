@@ -1,29 +1,30 @@
 /**
  * Language-independent site data: contact details, media paths, numbers and
- * route structure. All translatable copy lives in i18n/dictionaries/<locale>.ts.
+ * route structure. All copy lives in i18n/dictionaries/en.ts.
  *
- * Source: https://foreoffical.com (Fore Sport — private-label sportswear manufacturer)
+ * PLACEHOLDER CONTENT: the founding year, figures and the Bağcılar / Çorlu
+ * plants below are sample content, and their photos are free stock images
+ * (Pexels). Replace them with real data and photos before going live.
  */
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
 export const company = {
-  name: "Fore Sport",
-  fullName: "Fore Sport",
-  legalName: "Fore Offical",
-  founded: 1989,
-  /** Second brand of the group. */
-  sisterBrand: "Elloks Sport",
+  name: "Tracksuit Manufacturer",
+  fullName: "Tracksuit Manufacturer",
+  legalName: "Tracksuit Manufacturer",
+  founded: 2009,
 } as const;
 
 export const contact = {
-  address: "İsmetpaşa Mah. Ordu Cad. No: 329/A",
-  city: "Sultangazi / İstanbul / Türkiye",
+  address: "Oruçreis Mah. Vadi Cad. No: 170, İç Kapı No: 408",
+  city: "Esenler / İstanbul / Türkiye",
   phone: "+90 535 480 08 62",
   phoneHref: "tel:+905354800862",
   whatsapp: "+90 535 480 08 62",
   whatsappHref: "https://wa.me/905354800862",
-  email: "info@foreoffical.com",
-  mapEmbed: "https://www.google.com/maps?q=%C4%B0smetpa%C5%9Fa+Mah.+Ordu+Cad.+No+329%2FA+Sultangazi+%C4%B0stanbul&output=embed",
+  /** No public email address yet — leave empty to hide it everywhere. */
+  email: "" as string,
+  mapEmbed: "https://www.google.com/maps?q=Oru%C3%A7reis+Mah.+Vadi+Cad.+No+170+Esenler+%C4%B0stanbul&output=embed",
 } as const;
 
 /** WhatsApp deep link with a prefilled message. */
@@ -33,10 +34,19 @@ export const whatsappLink = (text: string) => `${contact.whatsappHref}?text=${en
 export const social: { name: string; href: string }[] = [];
 
 /** Languages the sales team works in (shown in the contact schema and llms.txt). */
-export const teamLanguages = ["Turkish", "English"] as const;
+export const teamLanguages = ["English", "Turkish"] as const;
 
-/** Production sites. */
-export const facilities = ["İstanbul", "Adıyaman"] as const;
+export type PlantKey = keyof Dictionary["plants"]["items"];
+
+/** Production sites (copy in dictionary `plants.items`). */
+export const plants: { key: PlantKey; city: string; area: number; image: string }[] = [
+  { key: "esenler", city: "Esenler, Istanbul", area: 1400, image: "/images/site/office-esenler.webp" },
+  { key: "bagcilar", city: "Bağcılar, Istanbul", area: 5200, image: "/images/site/sewing-floor.webp" },
+  { key: "corlu", city: "Çorlu, Tekirdağ", area: 5800, image: "/images/site/plant-corlu.webp" },
+];
+
+/** Short list of production locations. */
+export const facilities = plants.map((p) => p.city);
 
 export type NavKey = keyof Pick<Dictionary["nav"], "home" | "products" | "manufacturing" | "about" | "blog" | "contact">;
 
@@ -45,25 +55,27 @@ export const navigation: { key: NavKey; href: string }[] = [
   { key: "products", href: "/products" },
   { key: "manufacturing", href: "/manufacturing" },
   { key: "about", href: "/about" },
+  { key: "blog", href: "/blog" },
   { key: "contact", href: "/contact" },
 ];
 
 /** Numbers are formatted per locale at render time. */
 export const stats: { key: keyof Dictionary["stats"]; value: number; suffix?: string; raw?: boolean }[] = [
-  { key: "founded", value: 1989, raw: true },
-  { key: "area", value: 8850, suffix: " m²" },
-  { key: "workforce", value: 225, suffix: "+" },
-  { key: "facilities", value: facilities.length },
+  { key: "founded", value: company.founded, raw: true },
+  { key: "area", value: plants.reduce((sum, p) => sum + p.area, 0), suffix: " m²" },
+  { key: "capacity", value: 150000, suffix: "" },
+  { key: "facilities", value: plants.length },
 ];
 
-/** The four process / service photos are product shots; the factory and label photos come from foreoffical.com. */
+/** Stock photography (Pexels, free licence) used for the manufacturing story. */
 export const media = {
-  factory: "/images/fore/factory.jpg",
-  detail: "/images/fore/detail.jpg",
-  logo: "/images/fore/logo.png",
-  mark: "/images/fore/mark.png",
+  factory: "/images/site/sewing-floor.webp",
+  sewing: "/images/site/sewing-line.webp",
+  embroidery: "/images/site/embroidery.webp",
+  pattern: "/images/site/pattern.webp",
+  logo: "/images/site/logo.png",
   /** Open Graph fallback. */
-  og: "/products/mens-three-thread-mesh-lined-varsity-jacket-2298-1/bordo-siyah-1.webp",
+  og: "/images/site/sewing-floor.webp",
 } as const;
 
 export const fabricKeys = [

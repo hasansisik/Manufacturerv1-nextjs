@@ -9,14 +9,14 @@ import Logo from "@/components/layout/Logo";
 /** White footer: hairline top, four columns (ink headers, muted links), fine-print row. */
 export default async function Footer() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
-  const link = "text-muted transition-colors hover:text-ink";
+  const link = "text-white/60 transition-colors hover:text-white";
 
   return (
-    <footer className="border-t border-hairline bg-white pb-20 lg:pb-0">
-      <Container className="grid gap-10 py-10 md:grid-cols-2 lg:grid-cols-12 lg:py-12">
+    <footer className="bg-ink pb-20 text-white lg:pb-0">
+      <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
-          <Logo locale={locale} />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">{t.company.description}</p>
+          <Logo locale={locale} tone="white" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{t.company.description}</p>
         </div>
 
         <FooterColumn title={t.footer.products} className="lg:col-span-3">
@@ -40,12 +40,12 @@ export default async function Footer() {
         </FooterColumn>
 
         <FooterColumn title={t.footer.contact} className="lg:col-span-3">
-          <li className="text-muted">
+          <li className="text-white/60">
             {contact.address}
             <br />
             {contact.city}
           </li>
-          <li className="text-muted">
+          <li className="text-white/60">
             {t.contactInfo.production}: {facilities.join(" · ")}
           </li>
           <li>
@@ -58,11 +58,13 @@ export default async function Footer() {
               {t.common.whatsapp}
             </a>
           </li>
-          <li>
-            <a href={`mailto:${contact.email}`} className={link}>
-              {contact.email}
-            </a>
-          </li>
+          {contact.email && (
+            <li>
+              <a href={`mailto:${contact.email}`} className={link}>
+                {contact.email}
+              </a>
+            </li>
+          )}
           {social.map((s) => (
             <li key={s.name}>
               <a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>
@@ -74,9 +76,9 @@ export default async function Footer() {
       </Container>
 
       <Container>
-        <div className="flex flex-col gap-2 border-t border-hairline py-5 text-xs font-medium text-muted md:flex-row md:justify-between">
+        <div className="flex flex-col gap-2 border-t border-white/15 py-6 text-xs font-medium text-white/50 md:flex-row md:justify-between">
           <p>
-            © <CopyrightYear /> {company.legalName} · {company.name}
+            © <CopyrightYear /> {company.legalName}
           </p>
           <p>{t.company.tagline}</p>
         </div>

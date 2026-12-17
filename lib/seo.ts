@@ -9,7 +9,7 @@ import { defaultLocale, locales, localeTags, localizeHref, type Locale } from "@
  */
 
 /** Set NEXT_PUBLIC_SITE_URL when the site runs on another domain. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://foreoffical.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tracksuitmanufacturer.com").replace(/\/$/, "");
 export const DEFAULT_OG_IMAGE = media.og;
 
 const ogLocale = (locale: Locale) => localeTags[locale].replace("-", "_");
@@ -97,19 +97,18 @@ export function organizationSchema({
     name: company.fullName,
     alternateName: company.name,
     legalName: company.legalName,
-    slogan: "Built for movement. Made for your brand.",
+    slogan: "Your brand. Our production line.",
     foundingDate: String(company.founded),
-    numberOfEmployees: { "@type": "QuantitativeValue", minValue: 225 },
     url: SITE_URL,
     logo: absoluteUrl(media.logo),
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description,
-    email: contact.email,
+    ...(contact.email ? { email: contact.email } : {}),
     telephone: contact.phone,
     address: {
       "@type": "PostalAddress",
       streetAddress: contact.address,
-      addressLocality: "Sultangazi",
+      addressLocality: "Esenler",
       addressRegion: "İstanbul",
       addressCountry: "TR",
     },
@@ -118,7 +117,7 @@ export function organizationSchema({
         "@type": "ContactPoint",
         contactType: "sales",
         telephone: contact.phone,
-        email: contact.email,
+        ...(contact.email ? { email: contact.email } : {}),
         availableLanguage: [...teamLanguages],
         areaServed: "Worldwide",
       },

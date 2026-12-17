@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, locales, retiredLocales, type Locale } from "@/i18n/config";
 
 /** Pick the best supported locale from the Accept-Language header. */
 function getLocale(request: NextRequest): Locale {
@@ -19,7 +19,7 @@ function getLocale(request: NextRequest): Locale {
   return defaultLocale;
 }
 
-const ADMIN_COOKIE = "iec_admin_token";
+const ADMIN_COOKIE = "tm_admin_token";
 
 /** Redirect paths without a locale prefix: "/about" → "/de/about". */
 export function proxy(request: NextRequest) {
@@ -29,7 +29,7 @@ export function proxy(request: NextRequest) {
   // "/de/admin-login" → "/admin-login" (straight to the login page when there is no session)
   const localizedAdmin = /^\/([a-z]{2})(\/(?:dashboard|admin-login)(?:\/.*)?)$/.exec(pathname);
   const prefix = localizedAdmin?.[1] ?? "";
-  if (localizedAdmin && ((locales as readonly string[]).includes(prefix) || prefix === "zh")) {
+  if (localizedAdmin && [...locales, ...retiredLocales].includes(prefix as Locale)) {
     const target = localizedAdmin[2];
     const isDashboard = target.startsWith("/dashboard");
     request.nextUrl.pathname = isDashboard && !request.cookies.has(ADMIN_COOKIE) ? "/admin-login" : target;
@@ -46,9 +46,10 @@ export function proxy(request: NextRequest) {
     return;
   }
 
-  // Chinese was removed: send old /zh/... links to the English page (permanent)
-  if (pathname === "/zh" || pathname.startsWith("/zh/")) {
-    request.nextUrl.pathname = `/en${pathname.slice(3)}`;
+  // The site used to be multilingual: send old /tr/..., /de/... links to the English page (permanent)
+  const retired = retiredLocales.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  if (retired) {
+    request.nextUrl.pathname = `/en${pathname.slice(retired.length + 1)}`;
     return NextResponse.redirect(request.nextUrl, 308);
   }
 

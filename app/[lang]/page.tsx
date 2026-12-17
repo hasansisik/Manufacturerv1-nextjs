@@ -4,11 +4,13 @@ import { categoryKeys } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 import PageSchema from "@/components/seo/PageSchema";
 import HomeHero from "@/components/sections/HomeHero";
+import IntroSplit from "@/components/sections/IntroSplit";
+import LatestPosts from "@/components/blog/LatestPosts";
 import CategoryGrid from "@/components/sections/CategoryGrid";
 import FeaturedProducts from "@/components/sections/FeaturedProducts";
 import Services from "@/components/sections/Services";
 import ProcessSteps from "@/components/sections/ProcessSteps";
-import AboutStrip from "@/components/sections/AboutStrip";
+import Plants from "@/components/sections/Plants";
 import Fabrics from "@/components/sections/Fabrics";
 import Faq from "@/components/sections/Faq";
 import CtaBanner from "@/components/sections/CtaBanner";
@@ -32,12 +34,14 @@ export default async function HomePage() {
       {/* The FAQ section is visible on this page → FAQPage rich result */}
       <PageSchema path="/" title={t.meta.title} description={t.meta.description} faqs={t.faq.items} />
       <HomeHero />
+      <IntroSplit />
+      <Services />
+      <Plants />
+      <ProcessSteps />
       <CategoryGrid />
       <FeaturedProducts />
-      <AboutStrip />
-      <Services limit={4} />
-      <ProcessSteps />
       <Fabrics />
+      <LatestPosts />
       <Faq />
       <CtaBanner />
     </>

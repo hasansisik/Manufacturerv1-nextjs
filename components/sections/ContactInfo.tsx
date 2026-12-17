@@ -8,7 +8,7 @@ export default async function ContactInfo() {
     { label: t.contactInfo.production, value: facilities.join(" · ") },
     { label: t.contactInfo.phone, value: contact.phone, href: contact.phoneHref },
     { label: t.contactInfo.whatsapp, value: contact.whatsapp, href: contact.whatsappHref },
-    { label: t.contactInfo.email, value: contact.email, href: `mailto:${contact.email}` },
+    ...(contact.email ? [{ label: t.contactInfo.email, value: contact.email, href: `mailto:${contact.email}` }] : []),
   ];
 
   return (

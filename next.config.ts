@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     },
   },
   partialPrefetching: true,
-  // Older URLs (template / foreoffical.com page paths) → their Fore Sport counterparts
+  // Older URLs from previous versions of the site → their current counterparts
   async redirects() {
     return [
       { source: "/:lang/services", destination: "/:lang/manufacturing", permanent: true },

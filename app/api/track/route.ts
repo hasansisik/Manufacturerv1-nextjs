@@ -3,7 +3,7 @@ import { API_URL } from "@/lib/api";
 import { ADMIN_COOKIE } from "@/lib/admin";
 
 /** Headers the API needs to identify the visitor (IP, browser, location). */
-const ADMIN_MARKED_COOKIE = "iec_admin_marked";
+const ADMIN_MARKED_COOKIE = "tm_admin_marked";
 
 const FORWARDED = [
   "user-agent",

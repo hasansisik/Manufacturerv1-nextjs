@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ApiError, apiFetch } from "@/lib/api";
 
 /** httpOnly cookie that holds the admin JWT issued by the API. */
-export const ADMIN_COOKIE = "iec_admin_token";
+export const ADMIN_COOKIE = "tm_admin_token";
 export const ADMIN_COOKIE_MAX_AGE = 7 * 24 * 60 * 60; // matches the API token TTL
 
 export async function getAdminToken() {

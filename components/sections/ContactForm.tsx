@@ -116,8 +116,8 @@ export default function ContactForm({ t, includesLabel, productGroups, locale }:
       {status === "failed" && (
         <p className="mt-4 text-sm font-medium text-sale" role="alert">
           {t.error}{" "}
-          <a href={`mailto:${contact.email}`} className="underline underline-offset-4">
-            {contact.email}
+          <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+            {contact.whatsapp}
           </a>
         </p>
       )}

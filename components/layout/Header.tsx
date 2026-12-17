@@ -9,7 +9,6 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import Container from "@/components/ui/Container";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/layout/Logo";
-import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { selectMobileMenuOpen, setMobileMenuOpen, toggleMobileMenu } from "@/lib/store/slices/uiSlice";
 import { selectQuoteCount } from "@/lib/store/slices/quoteSlice";
@@ -32,12 +31,17 @@ export default function Header({ locale, nav, quoteLabel }: Props) {
   const quoteCount = useAppSelector(selectQuoteCount);
   const dispatch = useAppDispatch();
   const [hidden, setHidden] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const lastY = useRef(0);
+  const isHome = pathname === localizeHref("/", locale);
+  // Transparent over the home video hero until the visitor scrolls.
+  const overlay = isHome && atTop && !open;
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setHidden(y > 160 && y > lastY.current);
+      setAtTop(y < 24);
       lastY.current = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -69,101 +73,87 @@ export default function Header({ locale, nav, quoteLabel }: Props) {
 
   return (
     <>
-      {/* Utility bar */}
-      <div className="hidden bg-stone text-xs font-medium md:block">
-        <Container className="flex h-9 items-center justify-end gap-4">
-          <a href={contact.phoneHref} className="hover:text-muted">
-            {contact.phone}
-          </a>
-          <span className="text-hairline" aria-hidden>
-            |
-          </span>
-          <a href={`mailto:${contact.email}`} className="hover:text-muted">
-            {contact.email}
-          </a>
-          <span className="text-hairline" aria-hidden>
-            |
-          </span>
-          <Link href={localizeHref("/contact", locale)} className="hover:text-muted">
-            {quoteLabel}
-          </Link>
-          <span className="text-hairline" aria-hidden>
-            |
-          </span>
-          <LanguageSwitcher locale={locale} label={nav.language} />
-        </Container>
-      </div>
-
-      <header
-        className={`sticky top-0 z-50 bg-white shadow-[inset_0_-1px_0_var(--color-line)] transition-transform duration-300 ${
-          hidden && !open ? "-translate-y-full" : ""
+      <div
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color] duration-300 ${hidden && !open ? "-translate-y-full" : ""} ${
+          overlay ? "bg-transparent text-white" : "bg-white text-ink shadow-[inset_0_-1px_0_var(--color-line)]"
         }`}
       >
-        <Container className="flex h-15 items-center gap-6 lg:h-16">
-          <button
-            type="button"
-            onClick={() => dispatch(toggleMobileMenu())}
-            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full hover:bg-stone lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? nav.closeMenu : nav.openMenu}
-          >
-            <Icon name={open ? "close" : "menu"} className="h-6 w-6" />
-          </button>
+        {/* Utility bar */}
+        <div className={`hidden text-xs font-medium md:block ${overlay ? "border-b border-white/15" : "bg-stone"}`}>
+          <Container className="flex h-9 items-center justify-between gap-4">
+            <p className={overlay ? "text-white/75" : "text-muted"}>
+              {contact.address}, {contact.city}
+            </p>
+            <div className="flex items-center gap-4">
+              <a href={contact.phoneHref} className="hover:opacity-70">
+                {contact.phone}
+              </a>
+              {contact.email && (
+                <a href={`mailto:${contact.email}`} className="hover:opacity-70">
+                  {contact.email}
+                </a>
+              )}
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
+                WhatsApp
+              </a>
+            </div>
+          </Container>
+        </div>
 
-          <Logo locale={locale} className="lg:flex-1" />
+        <header>
+          <Container className="flex h-15 items-center gap-6 lg:h-16">
+            <button
+              type="button"
+              onClick={() => dispatch(toggleMobileMenu())}
+              className={`-ml-2 flex h-10 w-10 items-center justify-center rounded-full lg:hidden ${overlay ? "hover:bg-white/10" : "hover:bg-stone"}`}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? nav.closeMenu : nav.openMenu}
+            >
+              <Icon name={open ? "close" : "menu"} className="h-6 w-6" />
+            </button>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-            {items.map((item) => (
+            <Logo locale={locale} tone={overlay ? "white" : "ink"} className="lg:flex-1" />
+
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+              {items.map((item) => (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-current={item.active ? "page" : undefined}
+                  className={`border-b-2 px-3 py-4 text-base font-medium transition-colors ${
+                    item.active ? (overlay ? "border-white" : "border-ink") : "border-transparent hover:border-current/30"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="ml-auto flex items-center justify-end gap-2 lg:ml-0 lg:flex-1">
               <Link
-                key={item.key}
-                href={item.href}
-                aria-current={item.active ? "page" : undefined}
-                className={`border-b-2 px-3 py-4 text-base font-medium transition-colors ${
-                  item.active ? "border-ink" : "border-transparent hover:border-hairline"
+                href={`${localizeHref("/contact", locale)}${quoteCount > 0 ? "#quote" : ""}`}
+                className={`press hidden h-10 items-center gap-2 rounded-full px-5 text-sm font-medium sm:inline-flex ${
+                  overlay ? "bg-white text-ink hover:bg-stone" : "bg-ink text-white hover:bg-charcoal"
                 }`}
               >
-                {item.label}
+                {quoteLabel}
+                {quoteCount > 0 && (
+                  <span
+                    className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-semibold ${overlay ? "bg-ink text-white" : "bg-white text-ink"}`}
+                    aria-label={`${nav.quoteList}: ${quoteCount}`}
+                  >
+                    {quoteCount}
+                  </span>
+                )}
               </Link>
-            ))}
-          </nav>
+            </div>
+          </Container>
+        </header>
+      </div>
 
-          <div className="ml-auto flex items-center justify-end gap-2 lg:ml-0 lg:flex-1">
-            <form role="search" onSubmit={search} className="relative hidden md:block">
-              <label className="sr-only" htmlFor="header-search">
-                {nav.search}
-              </label>
-              <button type="submit" className="absolute left-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full hover:bg-line" aria-label={nav.search}>
-                <Icon name="search" className="h-5 w-5" />
-              </button>
-              <input
-                id="header-search"
-                name="q"
-                type="search"
-                placeholder={nav.search}
-                className="h-10 w-44 rounded-3xl bg-stone pl-11 pr-4 text-base outline-none ring-ink transition-[width,background-color] placeholder:text-muted focus:w-60 focus:bg-white focus:ring-2 xl:w-48"
-              />
-            </form>
-            <Link
-              href={localizeHref("/products", locale)}
-              className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-stone md:hidden"
-              aria-label={nav.search}
-            >
-              <Icon name="search" className="h-6 w-6" />
-            </Link>
-            <Link
-              href={`${localizeHref("/contact", locale)}#quote`}
-              aria-label={`${nav.quoteList} (${quoteCount})`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-stone"
-            >
-              <Icon name="bag" className="h-6 w-6" />
-              {quoteCount > 0 && (
-                <span className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 text-[10px] font-medium">{quoteCount}</span>
-              )}
-            </Link>
-          </div>
-        </Container>
-      </header>
+      {/* Pages without a full-bleed hero start below the fixed header */}
+      {!isHome && <div className="h-15 md:h-24 lg:h-[100px]" aria-hidden />}
 
       {/* Mobile drawer: slides in from the left */}
       <div
@@ -210,16 +200,15 @@ export default function Header({ locale, nav, quoteLabel }: Props) {
             className="h-12 w-full rounded-3xl bg-stone pl-12 pr-4 text-base outline-none focus:bg-white focus:ring-2 focus:ring-ink"
           />
         </form>
-        <div className="mt-10 border-t border-hairline pt-8">
-          <LanguageSwitcher locale={locale} label={nav.language} variant="list" />
-        </div>
         <div className="mt-10 space-y-2 text-sm text-muted">
           <a href={contact.phoneHref} className="block">
             {contact.phone}
           </a>
-          <a href={`mailto:${contact.email}`} className="block">
-            {contact.email}
-          </a>
+          {contact.email && (
+            <a href={`mailto:${contact.email}`} className="block">
+              {contact.email}
+            </a>
+          )}
         </div>
       </div>
     </>

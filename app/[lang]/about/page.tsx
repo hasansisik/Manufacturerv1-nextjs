@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import PageSchema from "@/components/seo/PageSchema";
 import PageHero from "@/components/sections/PageHero";
 import StatsBar from "@/components/sections/StatsBar";
+import Plants from "@/components/sections/Plants";
 import Timeline from "@/components/sections/Timeline";
 import MissionVision from "@/components/sections/MissionVision";
 import WhyUs from "@/components/sections/WhyUs";
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const t = await getDictionary();
   const p = t.pages.about;
-  const shot = products.find((x) => x.code === "23-3105")?.colours[0]?.images[0];
+  const shot = products.find((x) => x.code === "TS-105")?.colours[0]?.images[0];
 
   return (
     <>
@@ -43,7 +44,7 @@ export default async function AboutPage() {
         title={p.title}
         text={t.company.motto}
         eyebrow={t.nav.about}
-        image={media.factory}
+        video="productionLine"
         crumbs={[{ label: t.nav.about, href: "/about" }]}
         homeLabel={t.nav.home}
       />
@@ -65,7 +66,7 @@ export default async function AboutPage() {
               <Image src={media.factory} alt={p.photoAlts[0]} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden bg-stone">
-              <Image src={media.detail} alt={p.photoAlts[1]} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover" />
+              <Image src={media.pattern} alt={p.photoAlts[1]} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover" />
             </div>
             {shot && (
               <div className="relative aspect-square overflow-hidden bg-stone">
@@ -77,6 +78,7 @@ export default async function AboutPage() {
       </Section>
 
       <Timeline />
+      <Plants />
       <MissionVision />
       <WhyUs />
       <CtaBanner />

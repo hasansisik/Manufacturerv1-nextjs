@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { facilities, media } from "@/data/site";
+import { media } from "@/data/site";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { products } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 import PageSchema from "@/components/seo/PageSchema";
 import PageHero from "@/components/sections/PageHero";
 import StatsBar from "@/components/sections/StatsBar";
 import Services from "@/components/sections/Services";
+import Plants from "@/components/sections/Plants";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import Fabrics from "@/components/sections/Fabrics";
 import Faq from "@/components/sections/Faq";
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ManufacturingPage() {
   const t = await getDictionary();
   const p = t.pages.manufacturing;
-  const detailShot = products.find((x) => x.code === "2084-1")?.colours[0]?.images[2] ?? media.detail;
+  const detailShot = media.sewing;
 
   return (
     <>
@@ -47,7 +47,7 @@ export default async function ManufacturingPage() {
         title={p.title}
         text={p.text}
         eyebrow={t.company.tagline}
-        image={HERO}
+        video="cutting"
         crumbs={[{ label: t.nav.manufacturing, href: "/manufacturing" }]}
         homeLabel={t.nav.home}
       />
@@ -60,7 +60,7 @@ export default async function ManufacturingPage() {
               <Image src={detailShot} alt="" fill sizes="(min-width: 1024px) 24vw, 50vw" className="object-cover" />
             </div>
             <div className="relative aspect-[2/3] overflow-hidden bg-stone">
-              <Image src={media.detail} alt={p.imageAlt} fill sizes="(min-width: 1024px) 24vw, 50vw" className="object-cover" />
+              <Image src={media.embroidery} alt={p.imageAlt} fill sizes="(min-width: 1024px) 24vw, 50vw" className="object-cover" />
             </div>
           </div>
           <div>
@@ -83,25 +83,10 @@ export default async function ManufacturingPage() {
       <Services />
       <Fabrics />
 
-      <Section>
-        <div className="grid gap-8 bg-stone p-8 lg:grid-cols-2 lg:gap-20 lg:p-12">
-          <div>
-            <p className="text-base font-medium text-muted">{p.facilitiesLabel}</p>
-            <h2 className="mt-2 text-2xl font-medium leading-tight lg:text-[2rem]">{p.facilitiesTitle}</h2>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {facilities.map((f) => (
-                <li key={f} className="inline-flex h-10 items-center rounded-full border border-hairline bg-white px-5 text-base font-medium">
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="text-base leading-relaxed text-charcoal lg:pt-9">{p.facilitiesText}</p>
-        </div>
-      </Section>
+      <Plants title={p.facilitiesTitle} />
 
       <Faq />
-      <CtaBanner title={p.ctaTitle} />
+      <CtaBanner title={p.ctaTitle} video="embroidery" />
     </>
   );
 }

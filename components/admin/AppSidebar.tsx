@@ -38,10 +38,10 @@ export default function AppSidebar({ footer }: { footer: ReactNode }) {
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
                 <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#0b0c0f]">
-                  <Image src="/images/fore/mark.png" alt="Fore Sport" width={64} height={64} className="h-auto w-full object-contain p-1" />
+                  <Image src="/images/site/logo.png" alt="Tracksuit Manufacturer" width={64} height={64} className="h-auto w-full object-contain p-1" />
                 </span>
                 <span className="grid leading-tight">
-                  <span className="font-semibold">Fore Panel</span>
+                  <span className="font-semibold">TM Panel</span>
                   <span className="text-xs text-muted-foreground">Yönetim paneli</span>
                 </span>
               </Link>

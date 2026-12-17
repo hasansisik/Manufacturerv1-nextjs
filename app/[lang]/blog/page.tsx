@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/blog",
     title: t.blog.metaTitle,
     description: t.blog.metaDescription,
-    image: "/images/heroes/blog.jpg",
+    image: "/images/site/fabric-store.webp",
   });
 }
 
@@ -30,11 +30,11 @@ export default async function BlogPage() {
         title={t.blog.metaTitle}
         description={t.blog.metaDescription}
         type="CollectionPage"
-        image={"/images/heroes/blog.jpg"}
+        image={"/images/site/fabric-store.webp"}
         crumbs={[{ name: t.nav.blog, path: "/blog" }]}
         items={posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` }))}
       />
-      <PageHero title={t.blog.title} text={t.blog.text} image="/images/heroes/blog.jpg" />
+      <PageHero title={t.blog.title} text={t.blog.text} video="knitting" crumbs={[{ label: t.blog.title, href: "/blog" }]} homeLabel={t.nav.home} />
       <CategoryNav />
       <Section>
         <PostGrid posts={posts} />

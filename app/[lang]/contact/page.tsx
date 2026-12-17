@@ -37,6 +37,7 @@ export default async function ContactPage() {
         title={p.title}
         text={p.text}
         eyebrow={t.company.tagline}
+        video="sewing"
         crumbs={[{ label: t.nav.contact, href: "/contact" }]}
         homeLabel={t.nav.home}
       />

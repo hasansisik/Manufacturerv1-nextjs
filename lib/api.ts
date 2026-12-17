@@ -1,5 +1,5 @@
 /**
- * Server-side client for the Express API (iec-server).
+ * Server-side client for the Express API (Manufacturerv1-server).
  * Only imported from Server Components, Server Actions and cached functions —
  * the API URL and admin token never reach the browser.
  */

@@ -3,7 +3,7 @@ import type { FabricKey } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 
 /**
- * Product catalogue. data/products.json is generated from the Fore Sport photo
+ * Product catalogue. data/products.json is generated from the product photo
  * folders (one folder per stock code, one sub-folder per colour) and the
  * Trendyol stock export; images live in public/products/<slug>/.
  *
@@ -55,19 +55,20 @@ export const IMAGE_HEIGHT = 1200;
 
 /** Product shown on each category tile. */
 const categoryCover: Record<CategoryKey, string> = {
-  sets: "20-2008 B",
-  tops: "T-003",
-  bottoms: "Alt-2021",
-  activewear: "18077",
-  outerwear: "2298-1",
-  "plus-size": "3070",
-  kids: "9002",
-  footwear: "314S",
+  sets: "TS-101",
+  tops: "TP-101",
+  bottoms: "JG-124",
+  activewear: "AW-102",
+  outerwear: "OW-101",
+  "plus-size": "PS-102",
+  kids: "KD-104",
+  footwear: "FW-107",
 };
 
 export const isCategory = (value: string): value is CategoryKey => (categoryKeys as readonly string[]).includes(value);
 
-export const localName = (name: Localized, locale: Locale) => (locale === "tr" ? name.tr : name.en);
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept for a future second locale
+export const localName = (name: Localized, locale: Locale) => name.en;
 
 export const coverImage = (p: Product) => p.colours[0]?.images[0] ?? "";
 
