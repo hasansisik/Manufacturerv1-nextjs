@@ -2,7 +2,7 @@
  * English dictionary — all UI and page copy (the site is English-only).
  * Any future locale file must match this shape exactly (type `Dictionary`).
  *
- * Figures, history and the Bağcılar / Çorlu plants are placeholder content —
+ * Figures, history and the Bağcılar / Adıyaman plants are placeholder content —
  * see data/site.ts.
  */
 const en = {
@@ -50,7 +50,7 @@ const en = {
     tagline: "Private-label tracksuit production · Istanbul",
     motto: "Your brand. Our production line.",
     description:
-      "Tracksuit Manufacturer is a private-label sportswear producer in Istanbul. Design, pattern-making, cutting, sewing, embroidery, quality control and packaging run across our sampling studio in Esenler and our plants in Bağcılar and Çorlu.",
+      "Tracksuit Manufacturer is a private-label sportswear producer in Istanbul. Design, pattern-making, cutting, sewing, embroidery, quality control and packaging run across our sampling studio in Esenler and our plants in Bağcılar (Istanbul) and Adıyaman.",
   },
 
   hero: {
@@ -194,7 +194,7 @@ const en = {
     text: "Six steps, all managed by our own team — so quality, cost and deadlines stay under control.",
     items: [
       { title: "Design & pattern", text: "We develop your design or adapt one of our styles, then make the pattern and grading." },
-      { title: "Fabric & cutting", text: "Fabric is sourced to your specification and cut in our cutting department." },
+      { title: "Fabric & cutting", text: "Fabric is sourced to your specification and cut in our cutting room in Bağcılar, Istanbul." },
       { title: "Sewing", text: "Our sewing lines in Bağcılar, Istanbul produce your order on dedicated lines." },
       { title: "Quality control", text: "Measurements, seams and finishing are checked at every stage, not only at the end." },
       { title: "Branding & packaging", text: "Labels, hang tags, polybags and cartons — packed ready for your shelves." },
@@ -209,7 +209,7 @@ const en = {
     items: [
       { title: "Private label production", text: "Your brand on every piece — woven labels, prints, hang tags and packaging." },
       { title: "Design & development", text: "Our pattern team turns sketches and reference samples into production-ready styles." },
-      { title: "In-house manufacturing", text: "Cutting, sewing, embroidery and finishing across our three sites in Istanbul and Çorlu." },
+      { title: "In-house manufacturing", text: "Cutting and sewing in Istanbul, embroidery and finishing in Adıyaman — all in-house." },
       { title: "Quality control", text: "In-line and final inspections against your size chart and specifications." },
       { title: "Wide product range", text: "Tracksuits, tops, fleece, outerwear, T-shirts, leggings and kidswear from one partner." },
       { title: "Clear communication", text: "One contact person, regular updates and honest lead times in Turkish or English." },
@@ -234,7 +234,7 @@ const en = {
       { year: "2009", title: "The beginning", text: "We start as a small tracksuit workshop in Istanbul." },
       { year: "2013", title: "Bağcılar plant", text: "Our sewing plant opens in Bağcılar with dedicated tracksuit lines." },
       { year: "2017", title: "Export", text: "First private-label programmes for brands in Europe and the Gulf." },
-      { year: "2021", title: "Çorlu plant", text: "Cutting, embroidery, finishing and the export warehouse move to Çorlu." },
+      { year: "2021", title: "Adıyaman plant", text: "Embroidery, finishing and the export warehouse move to our new plant in Adıyaman." },
       { year: "Today", title: "Esenler studio", text: "Head office, design and sampling in Esenler, Istanbul." },
     ],
   },
@@ -262,7 +262,7 @@ const en = {
       },
       {
         q: "Where is production done?",
-        a: "Samples are made in our Esenler studio in Istanbul; bulk production runs in our Bağcılar sewing plant and our cutting and finishing plant in Çorlu, Tekirdağ.",
+        a: "Samples are made in our Esenler studio in Istanbul; fabric is cut and sewn in our Bağcılar plant in Istanbul, and finishing is done in our plant in Adıyaman.",
       },
       {
         q: "How do I get a quote?",
@@ -296,12 +296,12 @@ const en = {
     about: {
       metaTitle: "About us",
       metaDescription:
-        "Tracksuit Manufacturer produces private-label tracksuits and sportswear in Istanbul, with a sampling studio in Esenler and plants in Bağcılar and Çorlu.",
+        "Tracksuit Manufacturer produces private-label tracksuits and sportswear in Istanbul, with a sampling studio in Esenler and plants in Bağcılar (Istanbul) and Adıyaman.",
       title: "Private-label tracksuits since 2009",
       storyLabel: "Who we are",
       storyTitle: "Tracksuits are what we do best",
       paragraphs: [
-        "We started in 2009 as a small tracksuit workshop in Istanbul. Today design and sampling are done at our head office in Esenler, sewing runs on dedicated lines in Bağcılar, and cutting, embroidery, finishing and export packing are handled in Çorlu.",
+        "We started in 2009 as a small tracksuit workshop in Istanbul. Today design and sampling are done at our head office in Esenler, cutting and sewing run on dedicated lines in Bağcılar, and embroidery, finishing and export packing are handled in Adıyaman.",
         "We work with private-label brands, retail chains, e-commerce businesses and wholesale distributors. Some come to us with a finished tech pack; others start from one of our proven styles and make it their own.",
         "Every order has one contact person from the first sample to the last carton — so you always know where your production stands.",
       ],
@@ -312,12 +312,12 @@ const en = {
       metaDescription:
         "Private-label tracksuit production in Istanbul: design and pattern, fabric and cutting, sewing, embroidery, quality control, branding, packaging and export shipment.",
       title: "Private label manufacturing",
-      text: "Your tracksuit collection, sampled in Esenler and produced in our plants in Bağcılar and Çorlu.",
+      text: "Your tracksuit collection, sampled in Esenler and produced in our plants in Bağcılar (Istanbul) and Adıyaman.",
       label: "Under one roof",
       sectionTitle: "We control every step",
       sectionText:
         "Because pattern, cutting, sewing, embroidery and finishing all happen in-house, we keep quality consistent from the first sample to the last carton.",
-      imageAlt: "Embroidery machines in the Çorlu finishing plant",
+      imageAlt: "Embroidery machines in the Adıyaman finishing plant",
       checks: [
         "Pattern-making and size grading",
         "Fabric sourcing to your specification",
@@ -329,7 +329,7 @@ const en = {
       facilitiesLabel: "Facilities",
       facilitiesTitle: "Three sites, one team",
       facilitiesText:
-        "Sampling and development in Esenler, sewing in Bağcılar, cutting, embroidery, finishing and the export warehouse in Çorlu — close enough to move production between sites within a day.",
+        "Sampling and development in Esenler, cutting and sewing in Bağcılar, embroidery, finishing and the export warehouse in Adıyaman — one team running every step.",
       ctaTitle: "Tell us about your collection",
     },
     products: {
@@ -359,7 +359,7 @@ const en = {
   plants: {
     label: "Our facilities",
     title: "Where your tracksuits are made",
-    text: "Three sites around Istanbul, run by one team.",
+    text: "Two sites in Istanbul and a finishing plant in Adıyaman, run by one team.",
     items: {
       esenler: {
         name: "Esenler head office & sampling studio",
@@ -367,14 +367,14 @@ const en = {
         text: "Our head office, pattern room and sampling studio. Tech packs are developed here and every style is approved before bulk production.",
       },
       bagcilar: {
-        name: "Bağcılar sewing plant",
-        role: "Sewing · In-line QC",
-        text: "Dedicated sewing lines for tracksuits, hoodies and joggers, with in-line quality checks on every line.",
+        name: "Bağcılar cutting & sewing plant",
+        role: "Cutting · Sewing · In-line QC",
+        text: "Cutting room and dedicated sewing lines for tracksuits, hoodies and joggers, with in-line quality checks on every line.",
       },
-      corlu: {
-        name: "Çorlu cutting & finishing plant",
-        role: "Cutting · Embroidery · Packing · Export",
-        text: "Fabric warehouse, cutting room, embroidery and printing, final inspection and the export warehouse.",
+      adiyaman: {
+        name: "Adıyaman finishing plant",
+        role: "Embroidery · Finishing · Packing · Export",
+        text: "Embroidery and printing, finishing, final inspection and the export warehouse.",
       },
     },
     areaLabel: "m²",

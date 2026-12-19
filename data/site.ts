@@ -2,7 +2,7 @@
  * Language-independent site data: contact details, media paths, numbers and
  * route structure. All copy lives in i18n/dictionaries/en.ts.
  *
- * PLACEHOLDER CONTENT: the founding year, figures and the Bağcılar / Çorlu
+ * PLACEHOLDER CONTENT: the founding year, figures and the Bağcılar / Adıyaman
  * plants below are sample content, and their photos are free stock images
  * (Pexels). Replace them with real data and photos before going live.
  */
@@ -42,7 +42,7 @@ export type PlantKey = keyof Dictionary["plants"]["items"];
 export const plants: { key: PlantKey; city: string; area: number; image: string }[] = [
   { key: "esenler", city: "Esenler, Istanbul", area: 1400, image: "/images/site/office-esenler.webp" },
   { key: "bagcilar", city: "Bağcılar, Istanbul", area: 5200, image: "/images/site/sewing-floor.webp" },
-  { key: "corlu", city: "Çorlu, Tekirdağ", area: 5800, image: "/images/site/plant-corlu.webp" },
+  { key: "adiyaman", city: "Adıyaman", area: 5800, image: "/images/site/plant-adiyaman.webp" },
 ];
 
 /** Short list of production locations. */

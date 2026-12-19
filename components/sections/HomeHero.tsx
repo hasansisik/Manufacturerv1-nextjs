@@ -5,7 +5,7 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import HeroReel from "@/components/sections/HeroReel";
 
-const REEL: VideoKey[] = ["knitting", "cutting", "sewing", "embroidery"];
+const REEL: VideoKey[] = ["fabric", "cutting", "sewing", "embroidery"];
 
 /**
  * Home hero: full-screen production reel under the transparent header, the
