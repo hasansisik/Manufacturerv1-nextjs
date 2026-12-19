@@ -5,7 +5,7 @@ import Button from "@/components/ui/Button";
 import CapabilityTabs from "@/components/sections/CapabilityTabs";
 
 /** One clip per service, in dictionary order. */
-const CLIPS: VideoKey[] = ["productionLine", "cutting", "sewing", "fabric", "embroideryCloseup", "knitting"];
+const CLIPS: VideoKey[] = ["productionLine", "cutting", "sewing", "fabric", "embroideryCloseup", "fabric"];
 
 /** What we offer: dark band with interactive capability list and production footage. */
 export default async function Services({ title }: { title?: string }) {

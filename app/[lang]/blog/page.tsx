@@ -34,7 +34,7 @@ export default async function BlogPage() {
         crumbs={[{ name: t.nav.blog, path: "/blog" }]}
         items={posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` }))}
       />
-      <PageHero title={t.blog.title} text={t.blog.text} video="knitting" crumbs={[{ label: t.blog.title, href: "/blog" }]} homeLabel={t.nav.home} />
+      <PageHero title={t.blog.title} text={t.blog.text} video="fabric" crumbs={[{ label: t.blog.title, href: "/blog" }]} homeLabel={t.nav.home} />
       <CategoryNav />
       <Section>
         <PostGrid posts={posts} />
