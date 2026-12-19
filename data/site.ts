@@ -9,9 +9,9 @@
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
 export const company = {
-  name: "Tracksuit Manufacturer",
-  fullName: "Tracksuit Manufacturer",
-  legalName: "Tracksuit Manufacturer",
+  name: "Garment Manufacturer",
+  fullName: "Garment Manufacturer",
+  legalName: "Garment Manufacturer",
   founded: 2009,
 } as const;
 

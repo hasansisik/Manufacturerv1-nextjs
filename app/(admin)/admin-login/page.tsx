@@ -10,7 +10,7 @@ export default function AdminLoginPage({ searchParams }: PageProps<"/admin-login
     <main className="flex min-h-svh items-center justify-center bg-muted/40 p-6">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex justify-center">
-          <Image src="/images/site/logo.png" alt="Tracksuit Manufacturer" width={512} height={512} priority className="h-12 w-12 rounded-md" />
+          <Image src="/images/site/logo.png" alt="Garment Manufacturer" width={512} height={512} priority className="h-12 w-12 rounded-md" />
         </div>
         {/* The form renders immediately; only the notice depends on the URL. */}
         <LoginForm
